@@ -51,7 +51,7 @@ h1 span{display:block}
 .project.pair .info{padding-top:0}
 .project.portrait{grid-column:1/7}
 .project.compact{grid-column:8/-1;align-self:start;margin-top:clamp(45px,10vw,145px)}
-.project.portrait .visual{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.project.portrait .visual{display:block;max-width:350px}
 .project.portrait .main-photo,.project.portrait .companion{aspect-ratio:9/16}
 .project .photo{position:relative;display:block;padding:0;border:0;background:var(--wash);width:100%;overflow:hidden;text-align:left;cursor:zoom-in}
 .photo img{width:100%;height:100%;object-fit:cover;transition:opacity .2s,transform .35s ease}
@@ -71,7 +71,7 @@ h1 span{display:block}
 .thumbnails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:25px}
 .thumbnails .photo{aspect-ratio:1/1}
 .thumbnails .photo.tall{aspect-ratio:1/1}
-.thumbnails.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:320px}
+.thumbnails.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:320px}.thumbnails.one{grid-template-columns:minmax(0,1fr);max-width:155px}.thumbnails.one .photo{aspect-ratio:4/3}
 .thumbnails.two .photo{aspect-ratio:4/3}
 .thumbnails .photo img{object-position:center}
 details{margin-top:25px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
@@ -160,11 +160,11 @@ dialog button:focus-visible{outline-color:white}
 <script>
 // Legg til nye prosjekter her. purpose og construction kan fylles ut når du vil.
 const projects=[
-{id:"mediebenk",name:"Mediebenk",material:"Eik · Stue",description:"En lav, åpen benk med plass til vinylplater, platespiller og lydutstyr.",purpose:"",construction:"",photos:[["mediebenk-01.webp","Mediebenken sett skrått forfra"],["mediebenk-02.webp","Benken med platespiller og åpne rom"],["mediebenk-03.webp","Mediebenken sett i sammenheng med rommet"]]},
+{id:"mediebenk",name:"Mediebenk",material:"Eik · Stue",description:"En lav, åpen benk med plass til vinylplater, platespiller og lydutstyr.",purpose:"",construction:"",photos:[["mediebenk-01.webp","Mediebenken sett skrått forfra"],["mediebenk-03.webp","Mediebenken sett i sammenheng med rommet"]]},
 {id:"vindushylle",name:"Vindushylle",material:"Eik · Stue",description:"En lav og lang hylle langs vinduet, med plass til bøker, planter og små gjenstander uten å stenge for lyset.",purpose:"",construction:"",photos:[["vindushylle-01.webp","Vindushyllen i dagslys med planter og bøker"],["vindushylle-02.webp","Vindushyllen i rommet"],["vindushylle-03.webp","Detalj av hylleplate og sammenføyning"]]},
-{id:"ganghylle",name:"Åpen hylle",material:"Tre · Gang",description:"En smal hylle med åpne flater til planter, bøker og småting.",purpose:"",construction:"",photos:[["ganghylle-01.webp","Åpen trehylle med planter og dekor"],["ganghylle-02.webp","Hyllen sett fra en annen vinkel"]]},
-{id:"nattbord",name:"Nattbord",material:"Eik · Soverom",description:"Et lite nattbord med åpne rom og en enkel form, tilpasset plassen ved sengen.",purpose:"",construction:"",photos:[["nattbord-01.webp","Nattbord i eik med åpne rom"],["nattbord-02.webp","Nattbordets topplate og oppbevaring"],["nattbord-03.webp","Nattbordet ved sengen"]]},
-{id:"kjokkenoy",name:"Utvidelse av kjøkkenøy",material:"Eik · Kjøkken",status:"Foreløpige bilder",description:"En treplate som utvider kjøkkenbenken og gir plass til to sitteplasser, med åpne hyller i endene.",purpose:"",construction:"",photos:[["kjokkenoy-01.webp","Kjøkkenøyens utvidelse med to barkrakker"],["kjokkenoy-02.webp","Utvidelsen sett forfra med hyller i endene"],["kjokkenoy-03.webp","Detalj av hylle og benkeplate"],["kjokkenoy-04.webp","Utvidelsen sett langs benkeplaten"]]}
+{id:"ganghylle",name:"Åpen hylle",material:"Tre · Gang",description:"En smal hylle med åpne flater til planter, bøker og småting.",purpose:"",construction:"",photos:[["ganghylle-01.webp","Åpen trehylle med planter og dekor"]]},
+{id:"nattbord",name:"Nattbord",material:"Eik · Soverom",description:"Et lite nattbord med åpne rom og en enkel form, tilpasset plassen ved sengen.",purpose:"",construction:"",photos:[["nattbord-01.webp","Nattbord i eik med åpne rom"],["nattbord-02.webp","Nattbordets topplate og oppbevaring"]]},
+{id:"kjokkenoy",name:"Utvidelse av kjøkkenøy",material:"Eik · Kjøkken",status:"Foreløpige bilder",description:"En treplate som utvider kjøkkenbenken og gir plass til to sitteplasser, med åpne hyller i endene.",purpose:"",construction:"",photos:[["kjokkenoy-01.webp","Kjøkkenøyens utvidelse med to barkrakker"],["kjokkenoy-02.webp","Utvidelsen sett forfra med hyller i endene"],["kjokkenoy-04.webp","Utvidelsen sett langs benkeplaten"]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const number=i=>String(i+1).padStart(2,"0");
@@ -191,7 +191,7 @@ document.querySelector("#catalogue").innerHTML=projects.map((p,i)=>{
    <p class="material">${esc(p.material)}</p>
    <p class="description">${esc(p.description)}</p>
    ${p.status?`<p class="status">${esc(p.status)}</p>`:""}
-   ${rest.length?`<div class="thumbnails ${rest.length===2?"two":""}">${rest.map((_,j)=>photo(p,j+(portrait?2:1),"thumb")).join("")}</div>`:""}
+   ${rest.length?`<div class="thumbnails ${rest.length===2?"two":rest.length===1?"one":""}">${rest.map((_,j)=>photo(p,j+(portrait?2:1),"thumb")).join("")}</div>`:""}
    <details><summary>Om prosjektet</summary><div class="detail-body">${note("Formål",p.purpose)}${note("Konstruksjon",p.construction)}</div></details>
   </div>
  </article>`;

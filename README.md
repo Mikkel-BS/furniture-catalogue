@@ -1,4 +1,4 @@
-# Møbler jeg har laget
+# En midtlivskrise i eik
 
 En liten, personlig møbelkatalog på norsk. Statisk HTML, CSS og JavaScript uten eksterne avhengigheter.
 
@@ -6,11 +6,11 @@ En liten, personlig møbelkatalog på norsk. Statisk HTML, CSS og JavaScript ute
 
 Legg nettoptimaliserte WebP-filer i `bilder/`:
 
-- mediebenk-01.webp til mediebenk-03.webp
+- mediebenk-01.webp, mediebenk-03.webp
 - vindushylle-01.webp til vindushylle-03.webp
-- ganghylle-01.webp til ganghylle-02.webp
-- nattbord-01.webp til nattbord-03.webp
-- kjokkenoy-01.webp til kjokkenoy-04.webp
+- ganghylle-01.webp
+- nattbord-01.webp, nattbord-02.webp
+- kjokkenoy-01.webp, kjokkenoy-02.webp, kjokkenoy-04.webp
 
 Filnavnene svarer til prosjektene i `index.html`. Kjøkkenbildene er foreløpige.
 
