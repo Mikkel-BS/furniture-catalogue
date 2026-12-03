@@ -158,13 +158,13 @@ dialog button:focus-visible{outline-color:white}
 </div>
 <dialog id="viewer" aria-label="Fotogalleri"><div class="frame"><img id="large" alt=""><div class="bar"><span id="photo-caption" aria-live="polite"></span><div class="controls"><button type="button" id="prev" aria-label="Forrige bilde">←</button><button type="button" id="next" aria-label="Neste bilde">→</button><button type="button" id="close">Lukk ×</button></div></div></div></dialog>
 <script>
-// Legg til nye prosjekter her. purpose og construction kan fylles ut når du vil.
+// Legg til nye prosjekter her. purpose, design og construction kan fylles ut når du vil.
 const projects=[
-{id:"mediebenk",name:"Mediebenk",material:"Eik · Stue",description:"En lav, åpen benk med plass til vinylplater, platespiller og lydutstyr.",purpose:"",construction:"",photos:[["mediebenk-01.webp","Mediebenken sett skrått forfra"],["mediebenk-03.webp","Mediebenken sett i sammenheng med rommet"]]},
-{id:"vindushylle",name:"Vindushylle",material:"Eik · Stue",description:"En lav og lang hylle langs vinduet, med plass til bøker, planter og små gjenstander uten å stenge for lyset.",purpose:"",construction:"",photos:[["vindushylle-01.webp","Vindushyllen i dagslys med planter og bøker"],["vindushylle-02.webp","Vindushyllen i rommet"],["vindushylle-03.webp","Detalj av hylleplate og sammenføyning"]]},
-{id:"ganghylle",name:"Åpen hylle",material:"Tre · Gang",description:"En smal hylle med åpne flater til planter, bøker og småting.",purpose:"",construction:"",photos:[["ganghylle-01.webp","Åpen trehylle med planter og dekor"]]},
-{id:"nattbord",name:"Nattbord",material:"Eik · Soverom",description:"Et lite nattbord med åpne rom og en enkel form, tilpasset plassen ved sengen.",purpose:"",construction:"",photos:[["nattbord-01.webp","Nattbord i eik med åpne rom"],["nattbord-02.webp","Nattbordets topplate og oppbevaring"]]},
-{id:"kjokkenoy",name:"Utvidelse av kjøkkenøy",material:"Eik · Kjøkken",status:"Foreløpige bilder",description:"En treplate som utvider kjøkkenbenken og gir plass til to sitteplasser, med åpne hyller i endene.",purpose:"",construction:"",photos:[["kjokkenoy-01.webp","Kjøkkenøyens utvidelse med to barkrakker"],["kjokkenoy-02.webp","Utvidelsen sett forfra med hyller i endene"],["kjokkenoy-04.webp","Utvidelsen sett langs benkeplaten"]]}
+{id:"mediebenk",name:"Mediebenk",material:"Eik · Stue",description:"En lav, åpen benk med plass til vinylplater, platespiller og lydutstyr.",purpose:"",design:"",construction:"",photos:[["mediebenk-01.webp","Mediebenken sett skrått forfra"],["mediebenk-03.webp","Mediebenken sett i sammenheng med rommet"]]},
+{id:"vindushylle",name:"Vindushylle",material:"Eik · Stue",description:"En lav og lang hylle langs vinduet, med plass til bøker, planter og små gjenstander uten å stenge for lyset.",purpose:"",design:"",construction:"",photos:[["vindushylle-01.webp","Vindushyllen i dagslys med planter og bøker"],["vindushylle-02.webp","Vindushyllen i rommet"],["vindushylle-03.webp","Detalj av hylleplate og sammenføyning"]]},
+{id:"ganghylle",name:"Åpen hylle",material:"Tre · Gang",description:"En smal hylle med åpne flater til planter, bøker og småting.",purpose:"",design:"",construction:"",photos:[["ganghylle-01.webp","Åpen trehylle med planter og dekor"]]},
+{id:"nattbord",name:"Nattbord",material:"Eik · Soverom",description:"Et lite nattbord med åpne rom og en enkel form, tilpasset plassen ved sengen.",purpose:"",design:"",construction:"",photos:[["nattbord-01.webp","Nattbord i eik med åpne rom"],["nattbord-02.webp","Nattbordets topplate og oppbevaring"]]},
+{id:"kjokkenoy",name:"Utvidelse av kjøkkenøy",material:"Eik · Kjøkken",status:"Foreløpige bilder",description:"En treplate som utvider kjøkkenbenken og gir plass til to sitteplasser, med åpne hyller i endene.",purpose:"",design:"",construction:"",photos:[["kjokkenoy-01.webp","Kjøkkenøyens utvidelse med to barkrakker"],["kjokkenoy-02.webp","Utvidelsen sett forfra med hyller i endene"],["kjokkenoy-04.webp","Utvidelsen sett langs benkeplaten"]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const number=i=>String(i+1).padStart(2,"0");
@@ -192,7 +192,7 @@ document.querySelector("#catalogue").innerHTML=projects.map((p,i)=>{
    <p class="description">${esc(p.description)}</p>
    ${p.status?`<p class="status">${esc(p.status)}</p>`:""}
    ${rest.length?`<div class="thumbnails ${rest.length===2?"two":rest.length===1?"one":""}">${rest.map((_,j)=>photo(p,j+(portrait?2:1),"thumb")).join("")}</div>`:""}
-   <details><summary>Om prosjektet</summary><div class="detail-body">${note("Formål",p.purpose)}${note("Konstruksjon",p.construction)}</div></details>
+   <details><summary>Om prosjektet</summary><div class="detail-body">${note("Formål",p.purpose)}${note("Design",p.design)}${note("Konstruksjon",p.construction)}</div></details>
   </div>
  </article>`;
 }).join("");
