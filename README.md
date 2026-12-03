@@ -16,7 +16,7 @@ Filnavnene svarer til prosjektene i `index.html`. Kjøkkenbildene er foreløpige
 
 ## Redigering
 
-Prosjektene ligger i listen `projects` i `index.html`. Skriv om behovet bak møbelet og tankene rundt utformingen i feltet `purpose`, og en kort konstruksjonsbeskrivelse i feltet `construction` for hvert prosjekt. Legg til eller bytt bilder i listen `photos`. Om ønskelig kan antallet prosjekter i seksjonens overskrift og statusmerknaden også oppdateres.
+Prosjektene ligger i listen `projects` i `index.html`. Skriv om behovet bak møbelet i feltet `purpose`, estetikk, proporsjoner og formgivningsvalg i feltet `design`, og materialer, byggemetoder og tekniske løsninger i feltet `construction` for hvert prosjekt. Legg til eller bytt bilder i listen `photos`. Om ønskelig kan antallet prosjekter i seksjonens overskrift og statusmerknaden også oppdateres.
 
 ## Publisering
 
